@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>수업 진행 현황 - LibreChat 설치 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root { --bg:#fff; --sub:#f5f5f5; --ink:#151515; --mute:#757575; --line:#ededed; --acc:#1f78ff; --acc-soft:#e5f0ff; --ok:#13803b; --ok-soft:#e3f5ea; --warn:#8a5300; --warn-soft:#fff6e5; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f0f0f; --sub:#1c1c1c; --ink:#f2f2f2; --mute:#a3a3a3; --line:#2a2a2a; --acc:#6aa8ff; --acc-soft:#14294a; --ok:#5fd18a; --ok-soft:#12301f; --warn:#f0b866; --warn-soft:#33260f; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 "Inter", "Pretendard Variable", Pretendard, system-ui, sans-serif; word-break: keep-all; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+h1 { font-size: 24px; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 16px; font-weight: 600; margin: 36px 0 12px; }
+a { color: var(--acc); }
+code { font: 13px "JetBrains Mono", ui-monospace, monospace; background: var(--sub); padding: 1px 6px; border-radius: 4px; }
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+.top p { margin: 4px 0 0; color: var(--mute); font-size: 14px; }
+.codebar { display: flex; gap: 8px; align-items: center; }
+.codebar label { font-size: 13px; color: var(--mute); }
+input[type="text"] { height: 40px; width: 140px; padding: 0 12px; font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+button { height: 40px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 500; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+button:hover { background: var(--sub); }
+button.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.share { margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--sub); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; }
+.share code { background: var(--bg); overflow-wrap: anywhere; }
+.share span { color: var(--mute); }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.kpi { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.kpi dt { font-size: 12px; color: var(--mute); }
+.kpi dd { margin: 2px 0 0; font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kpi dd small { font-size: 13px; font-weight: 400; color: var(--mute); }
+.steps { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.steps li { display: grid; grid-template-columns: 34px minmax(0, 1.1fr) minmax(0, 1.6fr) 84px; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line); }
+.steps li:first-child { border-top: 0; }
+.steps .no { font: 500 12px "JetBrains Mono", monospace; color: var(--mute); }
+.steps .bar { height: 10px; border-radius: 999px; background: var(--sub); overflow: hidden; }
+.steps .bar i { display: block; height: 100%; width: 0; background: var(--acc); border-radius: 999px; transition: width .3s; }
+.steps li.all .bar i { background: var(--ok); }
+.steps .n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+.steps .n small { color: var(--mute); font-weight: 400; }
+.steps li.here { background: var(--warn-soft); }
+.steps .tag { font-size: 11px; color: var(--warn); margin-left: 6px; white-space: nowrap; }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+th, td { padding: 8px 10px; border-top: 1px solid var(--line); text-align: center; }
+thead th { border-top: 0; background: var(--sub); font-weight: 500; color: var(--mute); font-size: 12px; }
+th.name, td.name { text-align: left; white-space: nowrap; }
+td.name { font-weight: 500; }
+td.at { text-align: left; color: var(--mute); white-space: nowrap; }
+.c { display: inline-block; width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line); vertical-align: middle; }
+.c.on { background: var(--ok); border-color: var(--ok); }
+.empty { padding: 28px 16px; text-align: center; color: var(--mute); }
+.status { margin-top: 12px; font-size: 13px; color: var(--mute); }
+.status.err { color: var(--warn); }
+@media (max-width: 640px) { .kpis { grid-template-columns: 1fr; } .steps li { grid-template-columns: 28px minmax(0, 1fr) 72px; } .steps .bar { grid-column: 2 / 4; grid-row: 2; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>수업 진행 현황</h1>
+      <p>LibreChat 설치 가이드 · 수강생이 체크하면 바로 반영됩니다. <a id="guideLink" href="../?host=1">교안에서 인원 보기</a></p>
+    </div>
+    <form class="codebar" id="codeForm">
+      <label for="codeInput">수업 코드</label>
+      <input type="text" id="codeInput" maxlength="20" pattern="[A-Za-z0-9_-]{1,20}" required>
+      <button type="submit" class="primary">열기</button>
+    </form>
+  </div>
+
+  <div class="share">
+    <span>수강생에게 보낼 주소</span>
+    <code id="shareUrl"></code>
+    <button type="button" id="copyBtn">복사</button>
+  </div>
+
+  <dl class="kpis">
+    <div class="kpi"><dt>참여 인원</dt><dd id="kTotal">0<small> 명</small></dd></div>
+    <div class="kpi"><dt>9단계(첫 대화)까지 완료</dt><dd id="kDone">0<small> 명</small></dd></div>
+    <div class="kpi"><dt>가장 많이 머문 단계</dt><dd id="kStuck" style="font-size:18px;line-height:39px">-</dd></div>
+  </dl>
+  <div class="status" id="status" role="status">연결 중...</div>
+
+  <h2>단계별 체크 인원</h2>
+  <ol class="steps" id="steps"></ol>
+
+  <h2>수강생별 진행</h2>
+  <div class="tw">
+    <table>
+      <thead><tr id="thead"></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty" id="empty">아직 참여한 수강생이 없습니다. 위 주소를 수강생에게 보내 주세요.</div>
+  </div>
+</div>
+
+<script type="module">
+import { STEPS, sessionCode, watchStudents } from "../sync.js";
+const $ = (id) => document.getElementById(id);
+const code = sessionCode();
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+$("codeInput").value = code;
+$("codeForm").addEventListener("submit", (e) => { e.preventDefault(); const v = $("codeInput").value.trim(); if (/^[A-Za-z0-9_-]{1,20}$/.test(v)) location.search = "?s=" + encodeURIComponent(v); });
+const base = location.href.replace(/host\/?(index\.html)?(\?.*)?(#.*)?$/, "");
+const shareUrl = base + (code === "main" ? "" : "?s=" + encodeURIComponent(code));
+$("shareUrl").textContent = shareUrl;
+$("guideLink").href = "../?host=1" + (code === "main" ? "" : "&s=" + encodeURIComponent(code));
+$("copyBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(shareUrl); $("copyBtn").textContent = "복사됨"; setTimeout(() => ($("copyBtn").textContent = "복사"), 1400); }
+  catch (e) { $("copyBtn").textContent = "직접 복사해 주세요"; }
+});
+
+$("steps").innerHTML = STEPS.map(([id, t], i) => `<li id="row-${id}"><span class="no">${String(i + 1).padStart(2, "0")}</span><span class="t">${esc(t)}<span class="tag" hidden>여기서 가장 많이 머묾</span></span><span class="bar"><i></i></span><span class="n">0<small> / 0명</small></span></li>`).join("");
+$("thead").innerHTML = `<th class="name" scope="col">닉네임</th>` + STEPS.map((s, i) => `<th scope="col" title="${esc(s[1])}">${i + 1}</th>`).join("") + `<th scope="col">완료</th><th class="name" scope="col">현재 단계</th><th class="name" scope="col">마지막 체크</th>`;
+
+const ago = (t) => { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 60 ? "방금" : s < 3600 ? Math.floor(s / 60) + "분 전" : Math.floor(s / 3600) + "시간 전"; };
+// 현재 단계 = 아직 체크하지 않은 첫 단계 (선택 단계인 8단계는 건너뜀)
+const current = (st) => STEPS.findIndex(([id]) => id !== "s8" && !st.checks[id]);
+
+let last = [];
+function render(list) {
+  last = list;
+  const total = list.length;
+  $("kTotal").innerHTML = `${total}<small> 명</small>`;
+  $("kDone").innerHTML = `${list.filter((s) => s.checks.s9).length}<small> / ${total}명</small>`;
+  const stuck = {};
+  list.forEach((s) => { const c = current(s); if (c >= 0) stuck[c] = (stuck[c] || 0) + 1; });
+  const top = Object.keys(stuck).sort((a, b) => stuck[b] - stuck[a] || a - b)[0];
+  $("kStuck").textContent = top === undefined ? "-" : `${Number(top) + 1}. ${STEPS[top][1]} (${stuck[top]}명)`;
+  STEPS.forEach(([id], i) => {
+    const n = list.filter((s) => s.checks[id]).length, row = $("row-" + id);
+    row.querySelector(".bar i").style.width = (total ? (n / total) * 100 : 0) + "%";
+    row.querySelector(".n").innerHTML = `${n}<small> / ${total}명</small>`;
+    row.classList.toggle("all", total > 0 && n === total);
+    const here = top !== undefined && Number(top) === i && total > 1;
+    row.classList.toggle("here", here); row.querySelector(".tag").hidden = !here;
+  });
+  const sorted = [...list].sort((a, b) => Object.keys(a.checks).length - Object.keys(b.checks).length || a.name.localeCompare(b.name, "ko"));
+  $("tbody").innerHTML = sorted.map((s) => {
+    const done = STEPS.filter(([id]) => s.checks[id]).length, c = current(s);
+    return `<tr><td class="name">${esc(s.name)}</td>` + STEPS.map(([id, t]) => `<td><span class="c${s.checks[id] ? " on" : ""}" role="img" aria-label="${esc(t)} ${s.checks[id] ? "완료" : "미완료"}"></span></td>`).join("") +
+      `<td>${done}/${STEPS.length}</td><td class="name">${c < 0 ? "모두 완료" : (c + 1) + ". " + esc(STEPS[c][1])}</td><td class="at">${s.updatedAt ? ago(s.updatedAt) : "-"}</td></tr>`;
+  }).join("");
+  $("empty").hidden = total > 0;
+  $("status").className = "status"; $("status").textContent = `실시간 연결됨 · 수업 코드 ${code}`;
+}
+setInterval(() => render(last), 30000);
+watchStudents(code, render, () => { $("status").className = "status err"; $("status").textContent = "현황을 불러오지 못했습니다. 새로고침해 주세요."; })
+  .catch(() => { $("status").className = "status err"; $("status").textContent = "Firebase에 연결하지 못했습니다. 네트워크를 확인해 주세요."; });
+</script>
+</body>
+</html>

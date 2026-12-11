@@ -444,6 +444,20 @@ footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line-d
   .table-wrap table { min-width: 520px; }
 }
 .table-wrap th, .table-wrap td { overflow-wrap: break-word; }
+
+/* ---------- class sync ---------- */
+.join { margin: 24px 0 0; padding: 16px; border: 1px solid var(--line-default); border-radius: var(--radius-lg); background: var(--surface-subtle); }
+.join h2 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+.join p { margin: 0; font-size: 13px; color: var(--content-secondary); }
+.join form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.join input[type="text"] { flex: 1 1 180px; min-width: 0; height: 40px; padding: 0 12px; font: inherit; font-size: 14px; color: var(--content-primary); background: var(--surface-default); border: 1px solid var(--line-default); border-radius: var(--radius-md); }
+.join input[type="text"]:focus-visible { outline: 2px solid var(--content-accent); outline-offset: 1px; }
+.join .btn { height: 40px; }
+.join .state { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; font-size: 14px; }
+.join .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok-content); flex: none; }
+.join .msg { margin-top: 8px; font-size: 13px; color: var(--warn-content); }
+.join[hidden], .join [hidden] { display: none !important; }
+.cnt { margin-left: auto; font: 500 12px var(--font-mono); color: var(--content-accent-strong); background: var(--fill-accent); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -517,6 +531,23 @@ footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line-d
         <figcaption><b>설치를 마치면 이 화면이 내 컴퓨터에서 열립니다.</b> ① 모델 선택 ② 메시지 입력창 ③ 지난 대화 목록</figcaption>
       </figure>
     </div>
+
+    <!-- ================= 수업 참여 ================= -->
+    <section class="join" id="joinCard" aria-labelledby="joinTitle">
+      <h2 id="joinTitle">강의 중이라면 수업에 참여하세요</h2>
+      <p id="joinDesc">닉네임을 입력하면, 아래에서 체크한 단계가 강사 화면에 실시간으로 표시됩니다. 닉네임과 체크 여부만 전송됩니다.</p>
+      <form id="joinForm">
+        <label class="sr-only" for="joinName" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">닉네임</label>
+        <input type="text" id="joinName" maxlength="20" placeholder="닉네임 (20자 이내)" autocomplete="nickname" required>
+        <button type="submit" class="btn btn-primary">참여하기</button>
+      </form>
+      <div class="state" id="joinState" hidden>
+        <span class="dot-live" aria-hidden="true"></span>
+        <span><strong id="joinWho"></strong> 님으로 참여 중 · 수업 코드 <code id="joinCode"></code></span>
+        <button type="button" class="btn btn-ghost" id="leaveBtn">나가기</button>
+      </div>
+      <div class="msg" id="joinMsg" role="status" hidden></div>
+    </section>
 
     <!-- ================= 1 ================= -->
     <section class="step" id="s1" aria-labelledby="h-s1">
@@ -1387,6 +1418,54 @@ docker compose up -d</code></pre></div>
     document.querySelectorAll('section.step').forEach(function (s) { io.observe(s); });
   }
 })();
+</script>
+
+<script type="module">
+// 수업 진행 동기화: 수강생은 체크를 보내고, 주소에 ?host=1 이 붙으면 단계별 체크 인원을 보여 줍니다.
+const params = new URLSearchParams(location.search);
+const isHost = params.has("host");
+const $ = (id) => document.getElementById(id);
+const boxes = [...document.querySelectorAll("[data-step]")];
+const ls = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }, del(k){ try { localStorage.removeItem(k); } catch(e){} } };
+const msg = (t) => { $("joinMsg").textContent = t || ""; $("joinMsg").hidden = !t; };
+let api = null;
+const load = () => api || (api = import("./sync.js"));
+const checks = () => Object.fromEntries(boxes.map((b) => [b.dataset.step, b.checked]));
+
+if (isHost) {
+  $("joinTitle").textContent = "강사 보기";
+  $("joinForm").hidden = true;
+  load().then(async (m) => {
+    const code = m.sessionCode();
+    $("joinDesc").innerHTML = '각 단계의 체크박스 옆에 체크한 인원이 실시간으로 표시됩니다. 수업 코드 <code></code> · <a href="host/?s=' + encodeURIComponent(code) + '">전체 현황 보기</a>';
+    $("joinDesc").querySelector("code").textContent = code;
+    const badges = {};
+    boxes.forEach((b) => { const s = document.createElement("span"); s.className = "cnt"; s.textContent = "- / -명"; b.closest("label").appendChild(s); badges[b.dataset.step] = s; });
+    await m.watchStudents(code, (list) => {
+      boxes.forEach((b) => { const id = b.dataset.step; badges[id].textContent = list.filter((s) => s.checks[id]).length + " / " + list.length + "명"; });
+    }, () => msg("현황을 불러오지 못했습니다. 새로고침해 주세요."));
+  }).catch(() => msg("현황을 불러오지 못했습니다. 네트워크를 확인해 주세요."));
+} else {
+  let joined = false, code = "main", timer = null;
+  const show = (name) => { $("joinForm").hidden = joined; $("joinState").hidden = !joined; if (joined) { $("joinWho").textContent = name; $("joinCode").textContent = code; } };
+  const push = () => { clearTimeout(timer); timer = setTimeout(async () => {
+    try { const m = await load(); await m.saveStudent(code, ls.get("lc-guide-name"), checks()); msg(""); }
+    catch (e) { msg("강사 화면에 보내지 못했습니다. 체크는 이 브라우저에 저장되어 있습니다."); }
+  }, 300); };
+  const join = async (name) => {
+    try { const m = await load(); code = m.sessionCode(); await m.saveStudent(code, name, checks()); ls.set("lc-guide-name", name); ls.set("lc-guide-joined", code); joined = true; msg(""); show(name); }
+    catch (e) { msg("참여하지 못했습니다. 네트워크를 확인하고 다시 눌러 주세요."); }
+  };
+  $("joinForm").addEventListener("submit", (e) => { e.preventDefault(); const n = $("joinName").value.trim(); if (n) join(n); });
+  $("leaveBtn").addEventListener("click", async () => {
+    try { const m = await load(); await m.removeStudent(code); } catch (e) {}
+    joined = false; ls.del("lc-guide-joined"); show("");
+  });
+  boxes.forEach((b) => b.addEventListener("change", () => { if (joined) push(); }));
+  const prevName = ls.get("lc-guide-name"); if (prevName) $("joinName").value = prevName;
+  const wanted = /^[A-Za-z0-9_-]{1,20}$/.test(params.get("s") || "") ? params.get("s") : "main";
+  if (prevName && ls.get("lc-guide-joined") === wanted) join(prevName);
+}
 </script>
 </body>
 </html>
