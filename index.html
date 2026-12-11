@@ -1380,7 +1380,10 @@ docker compose up -d</code></pre></div>
   /* ---------- progress ---------- */
   var boxes = document.querySelectorAll('[data-step]');
   var saved = {};
-  try { saved = JSON.parse(store.get('lc-guide-progress') || '{}') || {}; } catch (e) { saved = {}; }
+  // 수업 코드(?s=코드)마다 진행 상황을 따로 저장합니다. 회차가 바뀌면 체크가 빈 상태로 시작합니다.
+  var sCode = (location.search.match(/[?&]s=([A-Za-z0-9_-]{1,20})(&|$)/) || [])[1] || 'main';
+  var progressKey = 'lc-guide-progress' + (sCode === 'main' ? '' : ':' + sCode);
+  try { saved = JSON.parse(store.get(progressKey) || '{}') || {}; } catch (e) { saved = {}; }
   function render() {
     var done = 0;
     boxes.forEach(function (b) {
@@ -1396,7 +1399,7 @@ docker compose up -d</code></pre></div>
     b.checked = !!saved[b.getAttribute('data-step')];
     b.addEventListener('change', function () {
       saved[b.getAttribute('data-step')] = b.checked;
-      store.set('lc-guide-progress', JSON.stringify(saved));
+      store.set(progressKey, JSON.stringify(saved));
       render();
     });
   });
