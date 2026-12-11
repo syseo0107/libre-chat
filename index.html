@@ -487,7 +487,7 @@ footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line-d
       <li><a href="#s3"><span class="num">3</span>Docker Desktop 설치</a></li>
       <li><a href="#s4"><span class="num">4</span>LibreChat 내려받기</a></li>
       <li><a href="#s5"><span class="num">5</span>.env 파일과 보안 키</a></li>
-      <li><a href="#s6"><span class="num">6</span>AI API 키 발급</a></li>
+      <li><a href="#s6"><span class="num">6</span>코디세이 API 키 준비</a></li>
       <li><a href="#s7"><span class="num">7</span>.env에 API 키 넣기</a></li>
       <li><a href="#s8"><span class="num">8</span>추가 AI 연결 (선택)</a></li>
       <li><a href="#s9"><span class="num">9</span>실행하고 로그인</a></li>
@@ -505,12 +505,12 @@ footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line-d
     <div class="hero">
       <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Self-hosted AI chat · Docker</span>
       <h1>내 컴퓨터에 LibreChat 설치하고<br>AI API 키 연결하기</h1>
-      <p class="lead">LibreChat은 ChatGPT와 비슷한 화면에서 GPT, Claude, Gemini 등 여러 AI 모델을 한곳에서 쓸 수 있는 오픈소스 채팅 앱입니다. 이 가이드는 프로그램 설치부터 각 회사의 API 키 발급, 첫 대화까지 순서대로 안내합니다. 오른쪽 위에서 <strong>운영체제를 선택</strong>하면 해당 OS의 명령어만 보입니다.</p>
+      <p class="lead">LibreChat은 ChatGPT와 비슷한 화면에서 GPT, Claude, Gemini 등 여러 AI 모델을 한곳에서 쓸 수 있는 오픈소스 채팅 앱입니다. 이 가이드는 프로그램 설치부터 코디세이(Codyssey) API 키 연결, 첫 대화까지 순서대로 안내합니다. 오른쪽 위에서 <strong>운영체제를 선택</strong>하면 해당 OS의 명령어만 보입니다.</p>
       <dl class="meta-grid">
         <div><dt>예상 소요 시간</dt><dd>30–60분</dd></div>
         <div><dt>난이도</dt><dd>입문 (명령어 복사·붙여넣기)</dd></div>
         <div><dt>필요 디스크</dt><dd>여유 공간 10GB 이상</dd></div>
-        <div><dt>비용</dt><dd>앱 무료 · API 사용량만 과금</dd></div>
+        <div><dt>비용</dt><dd>앱 무료 · 코디세이 제공 토큰 사용</dd></div>
       </dl>
       <figure class="shot">
         <a class="pic" href="img/lc-main.jpg" target="_blank" rel="noopener"><img src="img/lc-main.jpg" width="1132" height="708" loading="lazy" alt="설치를 마치면 보게 될 LibreChat 첫 화면. 왼쪽에 지난 대화, 가운데에 입력창, 위쪽에 모델 선택 버튼이 있다."><span class="pin" style="left:35%;top:10%" aria-hidden="true">1</span><span class="pin" style="left:63%;top:47%" aria-hidden="true">2</span><span class="pin" style="left:16%;top:60%" aria-hidden="true">3</span></a>
@@ -533,7 +533,7 @@ footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line-d
           <tbody>
             <tr><td><strong>Git</strong></td><td>LibreChat 소스(설정 파일 포함)를 내려받고 업데이트</td><td>무료</td></tr>
             <tr><td><strong>Docker Desktop</strong></td><td>LibreChat과 데이터베이스를 컨테이너로 실행</td><td>개인·소규모 사업자 무료 (직원 250명 이상 또는 연매출 1천만 달러 이상 기업은 유료 구독 필요)</td></tr>
-            <tr><td><strong>AI API 키</strong></td><td>OpenAI·Anthropic·Google 등의 모델 호출</td><td>사용한 만큼 과금 (Gemini는 무료 등급 있음)</td></tr>
+            <tr><td><strong>코디세이 API 키</strong></td><td>키 하나로 GPT와 Claude 모델 호출</td><td>코디세이 제공 (한 달 300만 토큰)</td></tr>
           </tbody>
         </table>
       </div>
@@ -553,7 +553,7 @@ footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line-d
       <div class="note info">
         <svg aria-hidden="true"><use href="#i-info"/></svg>
         <div>
-          <p><strong>ChatGPT Plus·Claude Pro 구독과 API는 별개입니다.</strong> 월 구독 요금제로는 API 키를 쓸 수 없고, 각 회사의 개발자 콘솔에서 따로 결제(선불 크레딧)해야 합니다. 대신 쓴 만큼만 나가므로 가볍게 쓰면 구독보다 저렴한 경우가 많습니다.</p>
+          <p><strong>이 가이드는 코디세이(Codyssey)가 제공하는 API 키를 씁니다.</strong> OpenAI나 Anthropic에 따로 가입하거나 결제할 필요가 없고, 한 달에 주어지는 300만 토큰 안에서 GPT와 Claude를 함께 씁니다. ChatGPT Plus·Claude Pro 같은 월 구독과는 별개입니다.</p>
         </div>
       </div>
 
@@ -785,17 +785,51 @@ echo "ADMIN_PANEL_SESSION_SECRET=$(openssl rand -hex 32)"</code></pre></div>
     <section class="step" id="s6" aria-labelledby="h-s6">
       <div class="step-head">
         <span class="step-no" aria-hidden="true">06</span>
-        <div><h2 id="h-s6">AI API 키 발급</h2><p>쓰고 싶은 회사만 골라서 발급하면 됩니다. 하나만 있어도 LibreChat을 쓸 수 있습니다.</p></div>
+        <div><h2 id="h-s6">코디세이 API 키 준비</h2><p>코디세이 키 하나로 GPT와 Claude를 모두 씁니다.</p></div>
       </div>
 
       <div class="note warn">
         <svg aria-hidden="true"><use href="#i-warn"/></svg>
         <div>
-          <p><strong>API 키는 비밀번호와 같습니다.</strong> 대부분의 콘솔은 키를 <strong>생성 직후 한 번만</strong> 보여 줍니다. 바로 복사해 안전한 곳(비밀번호 관리자 등)에 보관하고, 메신저·깃허브·스크린샷으로 공유하지 마세요. 유출이 의심되면 즉시 콘솔에서 삭제(Revoke)하고 새로 만드세요.</p>
+          <p><strong>API 키는 비밀번호와 같습니다.</strong> 키는 발급받는 즉시 복사해 안전한 곳(비밀번호 관리자 등)에 보관하고, 메신저·깃허브·스크린샷으로 공유하지 마세요. 유출이 의심되면 즉시 콘솔에서 삭제(Revoke)하고 새로 만드세요.</p>
         </div>
       </div>
 
-      <p>콘솔 화면의 메뉴 이름·위치는 수시로 바뀝니다. 아래 안내와 화면이 조금 달라도 같은 이름의 메뉴(<em>API keys</em>, <em>Billing</em>)를 찾으면 됩니다.</p>
+      <ol class="sub">
+        <li><strong>코디세이 API 콘솔 열기</strong>코디세이에 로그인해 <strong>API 콘솔</strong>로 들어갑니다. 첫 화면에 <em>활성 키</em>, <em>이번 달 사용 토큰</em>, <em>잔여 토큰</em>이 표시됩니다.</li>
+        <li><strong>키 발급·복사</strong>콘솔에서 키(virtual key)를 발급해 복사합니다. 이 키 하나를 GPT용과 Claude용 설정에 똑같이 넣습니다.</li>
+        <li><strong>접속 주소 확인</strong>아래 두 주소를 7단계에서 그대로 씁니다. GPT용은 끝에 <code>/v1</code>이 붙고, Claude용은 붙지 않습니다.</li>
+      </ol>
+      <dl class="kv">
+        <dt>GPT용 주소 (OpenAI 호환)</dt><dd><code>https://copa.codyssey.kr/v1</code></dd>
+        <dt>Claude용 주소 (Anthropic 호환)</dt><dd><code>https://copa.codyssey.kr</code></dd>
+        <dt>한 달 토큰</dt><dd>3,000,000 (사용 토큰 + 잔여 토큰)</dd>
+      </dl>
+
+      <h3>쓸 수 있는 채팅 모델과 차감 배수</h3>
+      <p>모델마다 토큰이 깎이는 비율(차감 배수)이 다릅니다. 배수 0.5인 모델은 같은 대화를 해도 절반만, 2인 모델은 두 배가 차감됩니다. 평소에는 가벼운 모델을 쓰고, 어려운 작업에만 큰 모델을 쓰면 300만 토큰을 훨씬 오래 씁니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">모델 ID</th><th scope="col">이름</th><th scope="col">회사</th><th scope="col">차감 배수</th></tr></thead>
+          <tbody>
+            <tr><td><code>gpt-5.4-mini</code></td><td>GPT-5.4 mini</td><td>OpenAI</td><td>0.5</td></tr>
+            <tr><td><code>gpt-5-mini</code></td><td>GPT-5 Mini</td><td>OpenAI</td><td>0.5</td></tr>
+            <tr><td><code>gpt-5.4</code></td><td>GPT-5.4</td><td>OpenAI</td><td>1</td></tr>
+            <tr><td><code>gpt-5.5</code></td><td>GPT-5.5</td><td>OpenAI</td><td>2</td></tr>
+            <tr><td><code>claude-haiku-4</code></td><td>Claude Haiku 4.5</td><td>Anthropic</td><td>0.5</td></tr>
+            <tr><td><code>claude-sonnet-4</code></td><td>Claude Sonnet 4.6</td><td>Anthropic</td><td>1</td></tr>
+            <tr><td><code>claude-opus-4-7</code></td><td>Claude Opus 4.7</td><td>Anthropic</td><td>1.5</td></tr>
+            <tr><td><code>claude-opus-4-8</code></td><td>Claude Opus 4.8</td><td>Anthropic</td><td>1.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>코디세이 API 콘솔(2026년 12월 3일 기준)의 모델 표에서 GPT와 Claude 채팅 모델만 옮겼습니다. 모델 ID는 표에 적힌 그대로 입력해야 하며, 목록과 배수는 콘솔에서 바뀔 수 있습니다.</p>
+
+      <details>
+        <summary>코디세이 키 대신 각 회사에서 직접 발급하려면</summary>
+        <div>
+      <p>OpenAI, Anthropic, Google에서 직접 키를 발급받아 쓸 수도 있습니다. 이 경우 각 회사 콘솔에서 따로 결제해야 합니다. 콘솔 화면의 메뉴 이름·위치는 수시로 바뀌니, 같은 이름의 메뉴(<em>API keys</em>, <em>Billing</em>)를 찾으면 됩니다.</p>
+
 
       <!-- OpenAI -->
       <article class="provider" aria-labelledby="p-openai">
@@ -891,39 +925,54 @@ echo "ADMIN_PANEL_SESSION_SECRET=$(openssl rand -hex 32)"</code></pre></div>
         </table>
       </div>
 
-      <label class="check"><input type="checkbox" data-step="s6"> 사용할 API 키를 발급받았습니다</label>
+        </div>
+      </details>
+
+      <label class="check"><input type="checkbox" data-step="s6"> 코디세이 API 키를 복사해 두었습니다</label>
     </section>
 
     <!-- ================= 7 ================= -->
     <section class="step" id="s7" aria-labelledby="h-s7">
       <div class="step-head">
         <span class="step-no" aria-hidden="true">07</span>
-        <div><h2 id="h-s7">.env에 API 키 넣기</h2><p>두 가지 방식 중 하나를 고릅니다.</p></div>
+        <div><h2 id="h-s7">.env에 API 키 넣기</h2><p>코디세이 키와 접속 주소를 .env에 적습니다.</p></div>
       </div>
 
+      <h3>코디세이 키와 주소 입력</h3>
+      <p>.env를 다시 열고 찾기 기능으로 아래 항목 이름을 하나씩 검색해 값을 바꿉니다. 줄 맨 앞에 <code>#</code>이 붙어 있는 항목은 <strong><code>#</code>과 그 뒤 공백을 지워야</strong> 적용됩니다. 키는 두 곳에 같은 값을 넣습니다.</p>
+      <div class="code"><div class="code-head"><span>.env</span><button type="button" class="btn btn-ghost copy">복사</button></div><pre><code><span class="c"># 따옴표 없이, 앞뒤 공백 없이 입력합니다.</span>
+<span class="c"># GPT (OpenAI 호환) - 주소 끝에 /v1</span>
+OPENAI_API_KEY=여기에-코디세이-키
+OPENAI_REVERSE_PROXY=https://copa.codyssey.kr/v1
+OPENAI_MODELS=gpt-5.4-mini,gpt-5-mini,gpt-5.4,gpt-5.5
+OPENAI_TITLE_MODEL=gpt-5.4-mini
+
+<span class="c"># Claude (Anthropic 호환) - 주소 끝에 /v1 없음</span>
+ANTHROPIC_API_KEY=여기에-코디세이-키
+ANTHROPIC_REVERSE_PROXY=https://copa.codyssey.kr
+ANTHROPIC_MODELS=claude-haiku-4,claude-sonnet-4,claude-opus-4-8,claude-opus-4-7</code></pre></div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th scope="col">방식</th><th scope="col">.env 값</th><th scope="col">어울리는 경우</th></tr></thead>
+          <thead><tr><th scope="col">항목</th><th scope="col">하는 일</th></tr></thead>
           <tbody>
-            <tr><td><strong>A. 서버에 키 고정</strong></td><td>실제 키 입력</td><td>혼자 쓰거나, 가족·팀이 내 키를 함께 쓸 때</td></tr>
-            <tr><td><strong>B. 사용자가 직접 입력</strong></td><td><code>user_provided</code> (기본값)</td><td>여러 사람이 각자 자기 키로 쓸 때. 채팅 화면에서 키를 입력·저장</td></tr>
+            <tr><td><code>…_API_KEY</code></td><td>코디세이에서 복사한 키. 기본값 <code>user_provided</code>를 지우고 넣습니다.</td></tr>
+            <tr><td><code>…_REVERSE_PROXY</code></td><td>요청을 OpenAI·Anthropic이 아니라 코디세이로 보내는 주소</td></tr>
+            <tr><td><code>…_MODELS</code></td><td>메뉴에 보일 모델 목록. 6단계 표의 모델 ID를 쉼표로 이어 적습니다.</td></tr>
+            <tr><td><code>OPENAI_TITLE_MODEL</code></td><td>대화 제목을 자동으로 붙이는 모델. 기본값은 코디세이에 없는 모델이라 가벼운 모델로 바꿉니다.</td></tr>
           </tbody>
         </table>
       </div>
+      <div class="note warn">
+        <svg aria-hidden="true"><use href="#i-warn"/></svg>
+        <div><p><strong>주소를 빼먹으면 코디세이 키가 통하지 않습니다.</strong> <code>REVERSE_PROXY</code> 줄이 없으면 요청이 OpenAI·Anthropic 본사로 가서 401 오류가 납니다. 두 주소의 <code>/v1</code> 유무도 다시 확인하세요.</p></div>
+      </div>
 
-      <h3>방식 A - .env에 직접 입력</h3>
-      <p>.env를 다시 열고 아래 항목을 찾아 <code>user_provided</code>를 발급받은 키로 바꿉니다. 사용하지 않는 서비스는 그대로 두거나, 메뉴에서 숨기고 싶다면 줄 맨 앞에 <code>#</code>을 붙여 주석 처리하세요.</p>
-      <div class="code"><div class="code-head"><span>.env</span><button type="button" class="btn btn-ghost copy">복사</button></div><pre><code><span class="c"># 따옴표 없이, 앞뒤 공백 없이 입력합니다.</span>
-OPENAI_API_KEY=sk-proj-여기에-OpenAI-키
-ANTHROPIC_API_KEY=sk-ant-api03-여기에-Anthropic-키
-GOOGLE_KEY=AIza여기에-Google-키</code></pre></div>
-
-      <h3>방식 B - 사용자 입력 (user_provided)</h3>
-      <p>값을 <code>user_provided</code>로 두면 LibreChat 화면에서 모델 선택 시 <strong>키 입력</strong> 창이 뜹니다. 입력한 키는 <code>CREDS_KEY</code>로 암호화되어 DB에 저장되고, 만료 기간도 고를 수 있습니다.</p>
+      <h3>키를 화면에서 입력하게 하려면 (선택)</h3>
+      <p>여러 사람이 한 LibreChat을 각자 자기 코디세이 키로 쓴다면, 두 <code>…_API_KEY</code> 값만 <code>user_provided</code>로 두고 주소와 모델 줄은 그대로 넣습니다. 그러면 모델을 고를 때 <strong>키 입력</strong> 창이 뜨고, 입력한 키는 <code>CREDS_KEY</code>로 암호화되어 저장됩니다.</p>
 
       <h3>메뉴에 보일 AI 고르기 (선택)</h3>
       <p>기본적으로 여러 엔드포인트가 메뉴에 나옵니다. 쓰는 것만 보이게 하려면 .env에서 <code>ENDPOINTS</code> 줄의 <code>#</code>을 지우고 원하는 항목만 남기세요. <code>custom</code>은 8단계의 추가 AI, <code>agents</code>는 에이전트 기능입니다.</p>
-      <div class="code"><div class="code-head"><span>.env</span><button type="button" class="btn btn-ghost copy">복사</button></div><pre><code>ENDPOINTS=openAI,anthropic,google,custom,agents</code></pre></div>
+      <div class="code"><div class="code-head"><span>.env</span><button type="button" class="btn btn-ghost copy">복사</button></div><pre><code>ENDPOINTS=openAI,anthropic,agents</code></pre></div>
 
       <h3>가입 제한 (권장)</h3>
       <p>처음 가입하는 계정이 관리자가 됩니다. 필요한 계정을 모두 만든 뒤에는 <code>ALLOW_REGISTRATION=false</code>로 바꾸고 재시작해 외부인이 가입하지 못하게 하세요.</p>
@@ -1035,7 +1084,7 @@ endpoints:
         </li>
         <li>
           <strong>모델 고르고 대화 시작</strong>
-          화면 위쪽의 모델 선택 메뉴에서 OpenAI / Anthropic / Google 등과 모델을 고른 뒤 메시지를 보냅니다. <code>user_provided</code> 방식이라면 이때 <em>Set API Key</em> 창에 키를 붙여넣습니다. 답장이 오면 설치 완료입니다.
+          화면 위쪽의 모델 선택 메뉴에서 OpenAI(GPT) 또는 Anthropic(Claude)과 모델을 고른 뒤 메시지를 보냅니다. <code>user_provided</code> 방식이라면 이때 <em>Set API Key</em> 창에 키를 붙여넣습니다. 답장이 오면 설치 완료입니다.
         </li>
       </ol>
 
